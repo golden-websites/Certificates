@@ -1,5 +1,12 @@
-# 🎖️ Certificates Showcase Portfolio
+# قلمرو دیجیتال هادی مصطفایی
 
-A clean, minimalist, and highly responsive digital showcase designed exclusively to display, organize, and manage the technical certificates and educational achievements of **Hadi Mostafaei**.
+وب‌سایت شخصی استاتیک با HTML و CSS؛ پروژه‌ها و نشانه‌های علاقه در مرکز صفحه‌اند و گواهی‌نامه‌ها در آرشیوی بازشونده نگهداری می‌شوند.
 
-🌐 **Live Website:** [me.hadimostafayi.ir](https://me.hadimostafayi.ir)
+## ویرایش محتوا
+
+- معرفی، پروژه‌ها، نشانه‌های علاقه و راه‌های ارتباط در `index.html` هستند.
+- تصاویر گواهی‌نامه در پوشه‌های `Programming/` و `Web/` نگهداری می‌شوند.
+- تصویر پرتره در `hadi-mostafayi.jpg` است.
+- استایل‌ها و رفتار واکنش‌گرا در `style.css` تعریف شده‌اند.
+
+این سایت به build step یا وابستگی JavaScript نیاز ندارد. برای بررسی محلی، `index.html` را در مرورگر باز کنید یا یک وب‌سرور استاتیک اجرا کنید.
