@@ -66,18 +66,24 @@ function addNote(note, list, documentRef) {
         paragraph.textContent = text;
         article.append(paragraph);
     } else {
-        const preview = documentRef.createElement("p");
-        preview.className = "note-preview";
-        preview.textContent = `${characters.slice(0, 180).join("").trimEnd()}…`;
+        const previewText = `${characters.slice(0, 180).join("").trimEnd()}…`;
+        const paragraph = documentRef.createElement("p");
+        paragraph.className = "note-preview";
+        paragraph.textContent = previewText;
 
-        const details = documentRef.createElement("details");
-        const summary = documentRef.createElement("summary");
-        summary.textContent = "خواندن ادامه‌ی یادداشت";
-        const fullText = documentRef.createElement("p");
-        fullText.className = "note-full";
-        fullText.textContent = text;
-        details.append(summary, fullText);
-        article.append(preview, details);
+        const toggle = documentRef.createElement("button");
+        toggle.className = "note-toggle";
+        toggle.type = "button";
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.textContent = "خواندن ادامه‌ی یادداشت";
+        toggle.addEventListener("click", () => {
+            const expanded = toggle.getAttribute("aria-expanded") !== "true";
+            paragraph.textContent = expanded ? text : previewText;
+            toggle.setAttribute("aria-expanded", String(expanded));
+            toggle.textContent = expanded ? "بستن یادداشت" : "خواندن ادامه‌ی یادداشت";
+        });
+
+        article.append(paragraph, toggle);
     }
 
     list.append(article);

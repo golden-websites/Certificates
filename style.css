@@ -81,10 +81,8 @@ main { padding-bottom: 70px; }
 .note-entry { min-width: 0; padding: 19px 0 8px; border-bottom: 1px solid var(--line); }
 .note-date { color: var(--muted); font-size: .72rem; }
 .note-entry h3 { margin: 7px 0; font-size: 1.05rem; line-height: 1.7; overflow-wrap: anywhere; }
-.note-preview, .note-full { margin: 0; color: #4f5c6e; font-size: .82rem; line-height: 1.95; white-space: pre-wrap; overflow-wrap: anywhere; }
-.note-entry details { margin-top: 8px; }
-.note-entry summary { display: inline-flex; min-height: 40px; align-items: center; cursor: pointer; color: var(--teal); font-size: .78rem; font-weight: 700; }
-.note-full { padding: 8px 0 12px; }
+.note-preview { margin: 0; color: #4f5c6e; font-size: .82rem; line-height: 1.95; white-space: pre-wrap; overflow-wrap: anywhere; }
+.note-toggle { display: inline-flex; min-height: 40px; align-items: center; margin-top: 8px; padding: 0; border: 0; background: transparent; color: var(--teal); font: inherit; font-size: .78rem; font-weight: 700; text-align: start; cursor: pointer; }
 .certificate-archive { scroll-margin-top: 22px; }
 .certificate-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px; }
 .certificate-nav a { display: inline-flex; min-height: 40px; align-items: center; padding: 7px 16px; border: 1px solid var(--line); background: var(--white); font-size: .8rem; text-decoration: none; transition: background-color .2s, border-color .2s; }
