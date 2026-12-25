@@ -63,12 +63,15 @@ main { padding-bottom: 70px; }
 .project-preview summary { display: inline-flex; min-height: 40px; align-items: center; cursor: pointer; color: #c4ccd2; font-size: .73rem; }
 .project-preview summary:hover { color: var(--yellow); }
 .project-preview figure { max-width: 100%; margin: 8px 0 0; padding: 8px; border: 1px solid #4b5a68; background: #fff; }
-.project-preview img { display: block; width: auto; max-width: 100%; max-height: 240px; margin-inline: auto; object-fit: contain; }
+.project-preview img { display: block; width: min(100%, 210px); height: 300px; margin-inline: auto; object-fit: cover; object-position: center 62%; }
 .project-preview figcaption { padding-top: 6px; color: var(--muted); font-size: .7rem; }
 .notes-section { scroll-margin-top: 22px; }
 .notes-panel { padding: 20px 24px; border-right: 5px solid var(--teal); background: var(--white); }
 .notes-status { padding: 10px 0; color: var(--muted); font-size: .86rem; line-height: 1.9; }
 .notes-status[data-state="error"] { color: #8b3c2b; }
+.notes-view-all { display: inline-flex; min-height: 44px; align-items: center; margin-top: 16px; padding: 7px 16px; border: 1px solid var(--teal); background: transparent; color: var(--teal); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; transition: background-color .2s, color .2s; }
+.notes-view-all:hover { background: var(--teal); color: var(--white); }
+.notes-view-all[hidden] { display: none; }
 .current-status { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 14px; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
 .current-status[hidden] { display: none; }
 .status-label { color: var(--teal); font-size: .8rem; font-weight: 700; }
@@ -181,6 +184,7 @@ main { padding-bottom: 70px; }
     .project-links { gap: 4px 14px; padding-top: 10px; }
     .project-link { min-height: 44px; font-size: .76rem; }
     .notes-panel { padding: 14px 16px; border-right-width: 4px; }
+    .notes-view-all { margin-top: 12px; }
     .notes-list { grid-template-columns: 1fr; }
     .note-entry h3 { font-size: 1rem; }
     .certificate-nav { gap: 6px; margin-bottom: 26px; }

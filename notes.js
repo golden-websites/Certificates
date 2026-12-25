@@ -1,4 +1,18 @@
-const NOTES_URL = "PASTE_RAW_GIST_URL_HERE";
+const NOTES_URL = "https://gist.githubusercontent.com/golden-websites/79c397ae7a5c08b018ac8bf26b95d37a/raw/notes.json";
+let allNotes = [];
+let showingAllNotes = false;
+const viewAllButton = document.querySelector("#notes-view-all");
+
+viewAllButton?.addEventListener("click", () => {
+    showingAllNotes = !showingAllNotes;
+    document.querySelectorAll("#notes-list .note-entry").forEach((note, index) => {
+        note.hidden = !showingAllNotes && index >= 3;
+    });
+    viewAllButton.setAttribute("aria-expanded", String(showingAllNotes));
+    viewAllButton.textContent = showingAllNotes
+        ? "نمایش یادداشت‌های تازه‌تر"
+        : "نمایش همه‌ی یادداشت‌ها";
+});
 
 export function sortNotes(notes) {
     if (!Array.isArray(notes)) return [];
@@ -67,6 +81,7 @@ function addNote(note, list, documentRef) {
     }
 
     list.append(article);
+    return article;
 }
 
 export function renderNotes(data, documentRef = document) {
@@ -75,8 +90,11 @@ export function renderNotes(data, documentRef = document) {
     const currentStatusText = documentRef.querySelector("#current-status-text");
     const currentStatusDate = documentRef.querySelector("#current-status-date");
     const list = documentRef.querySelector("#notes-list");
+    const viewAllButton = documentRef.querySelector("#notes-view-all");
 
     list.replaceChildren();
+    allNotes = [];
+    showingAllNotes = false;
 
     const payload = data && typeof data === "object" && !Array.isArray(data) ? data : {};
     const focus = typeof payload.status === "string" ? payload.status.trim() : "";
@@ -95,13 +113,19 @@ export function renderNotes(data, documentRef = document) {
         currentStatusDate.removeAttribute("datetime");
     }
 
-    const notes = sortNotes(payload.notes);
-    notes.slice(0, 3).forEach((note) => addNote(note, list, documentRef));
+    allNotes = sortNotes(payload.notes);
+    allNotes.forEach((note, index) => {
+        const article = addNote(note, list, documentRef);
+        article.hidden = index >= 3;
+    });
     status.dataset.state = "ready";
-    status.textContent = notes.length
+    status.textContent = allNotes.length
         ? ""
         : "هنوز یادداشتی برای نمایش ثبت نشده است.";
-    status.hidden = notes.length > 0;
+    status.hidden = allNotes.length > 0;
+    viewAllButton.hidden = allNotes.length <= 3;
+    viewAllButton.setAttribute("aria-expanded", "false");
+    viewAllButton.textContent = "نمایش همه‌ی یادداشت‌ها";
 }
 
 function showNotesError(message, documentRef) {
@@ -109,7 +133,14 @@ function showNotesError(message, documentRef) {
     const currentStatus = documentRef.querySelector("#current-status");
     const list = documentRef.querySelector("#notes-list");
     currentStatus.hidden = true;
+    documentRef.querySelector("#current-status-text").textContent = "";
+    documentRef.querySelector("#current-status-date").hidden = true;
     list.replaceChildren();
+    allNotes = [];
+    showingAllNotes = false;
+    const viewAllButton = documentRef.querySelector("#notes-view-all");
+    viewAllButton.hidden = true;
+    viewAllButton.setAttribute("aria-expanded", "false");
     status.hidden = false;
     status.dataset.state = "error";
     status.textContent = message;
@@ -125,17 +156,33 @@ export async function loadNotes({
         return;
     }
 
+    let response;
     try {
-        const response = await fetcher(url, { cache: "no-store" });
-        if (!response.ok) throw new Error(`Notes request failed (${response.status})`);
-        const data = await response.json();
-        renderNotes(data, documentRef);
+        const requestUrl = new URL(url);
+        requestUrl.searchParams.set("t", String(Date.now()));
+        response = await fetcher(requestUrl, { cache: "no-store" });
+    } catch {
+        showNotesError("یادداشت‌ها فعلاً در دسترس نیستند؛ بخش‌های دیگر سایت همچنان قابل استفاده‌اند.", documentRef);
+        return;
+    }
+
+    if (!response.ok) {
+        showNotesError("یادداشت‌ها فعلاً در دسترس نیستند؛ بخش‌های دیگر سایت همچنان قابل استفاده‌اند.", documentRef);
+        return;
+    }
+
+    let data;
+    try {
+        data = await response.json();
     } catch (error) {
         const message = error instanceof SyntaxError
             ? "فایل یادداشت‌ها قالب JSON معتبر ندارد."
             : "یادداشت‌ها فعلاً در دسترس نیستند؛ بخش‌های دیگر سایت همچنان قابل استفاده‌اند.";
         showNotesError(message, documentRef);
+        return;
     }
+
+    renderNotes(data, documentRef);
 }
 
 loadNotes();
