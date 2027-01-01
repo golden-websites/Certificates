@@ -1,5 +1,60 @@
-# 🎖️ Certificates Showcase Portfolio
+# وب‌سایت شخصی هادی مصطفایی
 
-A clean, minimalist, and highly responsive digital showcase designed exclusively to display, organize, and manage the technical certificates and educational achievements of **Hadi Mostafaei**.
+وب‌سایتی استاتیک با HTML، CSS و JavaScript ساده. ظاهر اصلی سرمه‌ای، فیروزه‌ای و زرد و فونت Vazirmatn حفظ شده است؛ پروژه‌ها، یادداشت‌ها، آرشیو گواهی‌نامه‌ها و راه‌های ارتباط در یک صفحه قرار دارند.
 
-🌐 **Live Website:** [me.hadimostafayi.ir](https://me.hadimostafayi.ir)
+## انتشار و دامنه
+
+- دامنه‌ی GitHub Pages در `CNAME` نگهداری می‌شود: `me.hadimostafayi.ir`.
+- نشانی canonical، Open Graph و `sitemap.xml` از همین دامنه استفاده می‌کنند.
+- `robots.txt` خزیدن عمومی را مجاز می‌کند و به نقشه‌ی سایت اشاره دارد.
+- سایت به build step، backend یا وابستگی JavaScript خارجی نیاز ندارد.
+
+## ویرایش یادداشت‌ها با GitHub Gist
+
+یادداشت‌ها از Gist عمومی [Personal Website Notes](https://gist.github.com/golden-websites/79c397ae7a5c08b018ac8bf26b95d37a) خوانده می‌شوند. نشانی Raw این فایل در مقدار `NOTES_URL` ابتدای `notes.js` تنظیم شده است:
+
+`https://gist.githubusercontent.com/golden-websites/79c397ae7a5c08b018ac8bf26b95d37a/raw/notes.json`
+
+Gist عمداً **عمومی** است؛ هرگز اطلاعات خصوصی در آن ننویسید. محتوای اولیه فقط `updatedAt`، وضعیت خالی و آرایه‌ی خالی یادداشت‌ها دارد.
+
+برای انتشار یادداشت جدید:
+
+1. Gist بالا را در GitHub باز کنید و فایل `notes.json` را ویرایش کنید.
+2. قالب JSON زیر را حفظ کنید و یادداشت واقعی خودتان را به آرایه‌ی `notes` اضافه کنید.
+3. تغییر را در Gist ذخیره کنید. سایت فایل را در بازدیدهای بعدی می‌خواند؛ برای ویرایش معمولی یادداشت‌ها نیازی به commit یا deploy سایت نیست.
+
+   ```json
+   {
+     "updatedAt": "YYYY-MM-DD",
+     "status": "",
+     "notes": [
+       {
+         "id": "note-001",
+         "date": "YYYY-MM-DD",
+         "title": "عنوان یادداشت",
+         "text": "متن یادداشت."
+       }
+     ]
+   }
+   ```
+
+`status`، `updatedAt`، `id` و `date` می‌توانند خالی یا حذف شوند. برای نمایش هر یادداشت، `title` و `text` باید متن باشند. صفحه یادداشت‌ها را بر اساس تاریخ نزولی مرتب می‌کند، ابتدا سه مورد تازه‌تر را نشان می‌دهد و با دکمه‌ی «نمایش همه‌ی یادداشت‌ها» بقیه را در همان صفحه در دسترس قرار می‌دهد. متن Gist به‌صورت متن درج می‌شود، نه HTML. در صورت خالی‌بودن آرشیو، قطع شبکه یا JSON نامعتبر، پیام مربوط در بخش Notes نمایش داده می‌شود و دیگر بخش‌های سایت مستقل می‌مانند.
+
+## محتوا و دارایی‌ها
+
+- متن صفحه و نشانی پروژه‌ها در `index.html` هستند.
+- بارگذاری و نمایش امن یادداشت‌ها در `notes.js` قرار دارد.
+- ناوبری پویا و پیش‌نمایش صفحه‌کلیدی گواهی‌ها در `site.js` است.
+- استایل‌ها در `style.css` هستند.
+- گواهی‌ها در پوشه‌های `Programming/` و `Web/` نگهداری می‌شوند؛ فایل `Another.zip` هم در آرشیو در دسترس است.
+- تصویر پیش‌نمایش باینری از دارایی واقعی همان پروژه در `assets/projects/` نگهداری می‌شود.
+
+## بررسی محلی
+
+برای اجرای صفحه با یک وب‌سرور استاتیک، از ریشه‌ی مخزن اجرا کنید:
+
+```sh
+python3 -m http.server 8000
+```
+
+سپس `http://localhost:8000/` را باز کنید. `notes.js` به همان Gist عمومی متصل است؛ مرورگر محلی باید اجازه‌ی دسترسی به شبکه را داشته باشد تا یادداشت‌ها دریافت شوند.
